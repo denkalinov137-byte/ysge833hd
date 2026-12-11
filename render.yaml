@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: margygate
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: node dist/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MASTER_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: LOG_RETENTION_DAYS
+        value: "30"

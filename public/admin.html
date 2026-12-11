@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#080b11" />
+<title>MargyGate</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b8cff'/><path d='M28 66V38l22 14 22-14v28' stroke='white' stroke-width='7' fill='none' stroke-linejoin='round' stroke-linecap='round'/></svg>" />
+<link rel="stylesheet" href="/admin/app.css" />
+</head>
+<body>
+
+<div id="login" class="login hidden">
+  <form class="card" id="loginForm">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+      <div class="logo">⌘</div>
+      <h1>MargyGate</h1>
+    </div>
+    <p class="dim small" id="tagline" style="margin:0 0 8px">Панель управления шлюзом</p>
+    <label>Пароль</label>
+    <input type="password" name="password" id="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+    <div style="margin-top:8px">
+      <button type="button" class="btn ghost sm" id="togglePass">Показать пароль</button>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn" style="width:100%">Войти</button>
+    <p style="text-align:center;margin:12px 0 0"><a id="support" class="small hidden" href="#" target="_blank" rel="noopener"></a></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand"><div class="logo">⌘</div><span id="siteName">MargyGate</span><span class="live"></span></div>
+    <button class="iconbtn" onclick="refresh()">Обновить</button>
+    <button class="iconbtn" onclick="logout()">Выйти</button>
+  </div>
+  <div class="shell">
+    <div class="tabs" id="tabs"></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/admin/app.js"></script>
+</body>
+</html>

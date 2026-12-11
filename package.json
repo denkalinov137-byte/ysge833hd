@@ -1,0 +1,32 @@
+{
+  "name": "margygate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted OpenAI/Claude/Gemini compatible gateway with multi-provider key pooling, admin panel and Telegram bot",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:bot": "tsx watch src/bot.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:bot": "node dist/bot.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/",
+    "seed:tokenrouter": "node dist/seed-tokenrouter.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "fastify": "^5.2.0",
+    "grammy": "^1.30.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.95.0",
+    "@types/better-sqlite3": "7.6.11",
+    "@types/node": "22.10.2",
+    "tsx": "^4.19.0",
+    "typescript": "5.7.2"
+  }
+}
